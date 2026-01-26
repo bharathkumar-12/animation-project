@@ -47,7 +47,7 @@
 
   // Static content (could be moved to config later)
   const imageUrl =
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/top2.jpg';
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1740&q=80';
   const imageAlt = 'Snow-capped mountain peaks at sunrise';
   const paragraphText =
     'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum modi saepe officia molestiae. Nesciunt illo tempore quisquam quo? Tenetur blanditiis, a incidunt pariatur consequuntur temporibus rerum facere saepe enim sint!';

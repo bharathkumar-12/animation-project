@@ -81,11 +81,11 @@
   const heroConfig = {
     id: 'mountain-landscape',
     imageUrl:
-      'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/top2.jpg',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1740&q=80',
     imageAlt: 'Snow-capped mountain peaks at sunrise',
     contents: [
       {
-        text: '3 weeks after my mother died, my brother moved in with me. in my grief i emerged, oddly enough as brother',
+        text: 'Creating immersive web experiences through animation and storytelling',
         effect: 'wipe' as const,
         tag: 'p' as const,
         classes: 'text-2xl  leading-relaxed',
@@ -117,7 +117,7 @@
   const scene2 = {
     id: 'ocean-sunset',
     imageUrl:
-      'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/incense-@@-600@x2.jpg',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1740&q=80',
     imageAlt: 'Ocean waves at golden sunset',
     contents: [
       {

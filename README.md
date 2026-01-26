@@ -3,6 +3,8 @@
 A portfolio-grade UI animation project focused on sequencing, smooth transitions, and readable interaction flow.
 It demonstrates how to structure complex motion in a clean, maintainable Nuxt codebase.
 
+**Note:** All images are sourced from Unsplash (free, royalty-free) and all text content is original demonstration material. This project is safe to use and share without copyright concerns.
+
 ## Live Demo & Preview
 
 - Live demo: https://sparkling-khapse-85a62e.netlify.app/

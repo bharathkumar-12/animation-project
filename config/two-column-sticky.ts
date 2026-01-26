@@ -35,13 +35,7 @@ export const loremDemoConfig: TwoColumnStickyConfig = {
     text: `Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat vitae facilis minus eaque nemo similique maiores assumenda fugit? Excepturi repudiandae magni laudantium vel similique velit nam ex molestias quod aliquam!
     Quod delectus earum deserunt labore consequatur quis velit, sequi unde in quibusdam doloribus commodi ad eos inventore? Excepturi placeat quas, magni, deserunt quo illo sunt dignissimos, nobis architecto quibusdam suscipit.
     Earum tempora temporibus perferendis dolorum cupiditate sequi, animi nobis id provident deserunt porro expedita enim fugiat qui suscipit magnam commodi exercitationem placeat alias consequatur consequuntur ullam. Natus nobis asperiores earum!
-    Ipsa libero natus perferendis accusantium, tempore illum dolor suscipit, voluptatibus, voluptas nemo nisi aut tempora voluptates! Officia aut consectetur consequatur laborum. Perspiciatis aut blanditiis aspernatur asperiores exercitationem excepturi debitis culpa.
-    Maiores iste dolor tempore in ea! Qui ipsam quas dolores ut quasi quibusdam, vitae, vel, maxime iusto odio expedita distinctio delectus quaerat. Id fugit eveniet ullam enim quisquam aut voluptatum?
-    Assumenda est unde magnam, et rerum perferendis delectus incidunt veritatis tenetur laudantium repellat tempore numquam, eligendi odit quod quis, qui iste impedit! Dicta at odio consequatur cupiditate asperiores quia nulla?
-    Architecto minima nesciunt laudantium magnam labore! Totam velit facere enim culpa perferendis tenetur iure nesciunt vel, ipsum dolore ab voluptatibus magni blanditiis ut odit ullam eveniet voluptatum neque, excepturi est?
-    A nihil veniam delectus pariatur doloribus necessitatibus, repudiandae amet hic consequatur cum quae, vel aliquid nisi repellat provident distinctio temporibus soluta sapiente at. Iste hic eos a nam autem non.
-    Unde dicta totam porro explicabo aspernatur est nam modi hic neque quaerat at saepe, dolores voluptates, itaque ut quod expedita, a numquam in. Vitae vero possimus dolorum incidunt fuga repellendus?
-    Perspiciatis obcaecati porro quas aperiam fugiat totam suscipit, nisi sunt aliquam eveniet ipsa minus aspernatur facilis laborum quibusdam officiis provident ullam reprehenderit dolor, repudiandae asperiores harum nulla quae aut. Dolore.`,
+    Ipsa libero natus perferendis accusantium, tempore illum dolor suscipit, voluptatibus, voluptas nemo nisi aut tempora voluptates! Officia aut consectetur consequatur laborum. Perspiciatis aut blanditiis aspernatur asperiores exercitationem excepturi debitis culpa.`,
     tag: 'p',
     classes: 'text-[18px]',
   },
@@ -69,13 +63,7 @@ export const rightImageConfig: TwoColumnStickyConfig = {
 
     High above the bustling world below, snow-capped peaks stand as eternal sentinels against the azure sky. These towering giants have witnessed countless sunrises and sunsets, each painting their faces with hues of gold and crimson.
 
-    The mountain air carries a crisp clarity that awakens the soul and sharpens the mind. Here, in this realm of stone and sky, one finds perspective on life's endless complexities. The challenges that seemed insurmountable below become mere pebbles in the shadow of these ancient formations.
-
-    Each ridge tells a story millions of years in the making - of geological forces beyond human comprehension, of ice and wind sculpting masterpieces from solid rock. The silence here is not empty but full, pregnant with the wisdom of ages.
-
-    In the presence of such grandeur, we remember our place in the vast tapestry of existence. We are but brief visitors to this world, yet we carry within us the capacity to appreciate beauty that transcends our fleeting mortality.
-
-    The mountains teach us patience, persistence, and the quiet dignity of standing firm against the storms of time.`,
+    The mountain air carries a crisp clarity that awakens the soul and sharpens the mind. Here, in this realm of stone and sky, one finds perspective on life's endless complexities.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -94,13 +82,15 @@ export const rightImageConfig: TwoColumnStickyConfig = {
 export const scene2Config: TwoColumnStickyConfig = {
   id: 'ocean-sunset',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/incense-@@-600@x2.jpg',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1740&q=80',
   imageAlt: 'Ocean waves at golden sunset',
   imagePosition: 'right',
   content: {
-    text: `Hours after my mother took her last breath on earth, after I heard a scream that must have come from my mouth, after I wiped the snot from my face and chanted Buddhist sutras as each of her three sisters took turns kissing the crown of her head, her skin cooling by the minute, and we opened the windows to let the spirits out, after I covered her face with a Pikachu blanket and held her claylike hand in my own, after we sat around lighting one incense stick after another — for the chain of smoke must be unbroken until they take her away — my brother and I went down to the basement and watched mixed martial arts fighters beat each other into bloody masks.
+    text: `The Power of Visual Storytelling
 
-When my brother abruptly got up and left our mother’s deathbed and I followed him to the makeshift room in the basement to make sure he was OK, the fights were already on. We found ourselves, in our shock, sitting between the boiler and the crumbling brick wall, our faces lit blue by TV light, watching the Vaseline-coated fighters punch and kick each other under stadium LEDs. This spectacle of combat, which has coursed through our civilizations at least since the days of the Roman Colosseum, felt both quintessentially and absurdly American now as we sat, motherless in the still of an autumn night in New England, our bodies inches apart but not touching.`,
+In the digital age, combining compelling imagery with engaging narrative creates powerful user experiences. This demonstration showcases how smooth scrolling animations can guide readers through a story.
+
+The technique of parallax scrolling, where background and foreground elements move at different speeds, creates depth and dimension. When paired with sticky positioning and carefully timed reveals, it transforms a simple webpage into an immersive journey.`,
     tag: 'p',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -119,13 +109,15 @@ When my brother abruptly got up and left our mother’s deathbed and I followed 
 export const scene3Config: TwoColumnStickyConfig = {
   id: 'forest-path',
   imageUrl:
-    'https://static01.nyt.com/images/2025/06/05/opinion/ocean-vuong-family-brother-1749144563599/ocean-vuong-family-brother-1749144563599-mediumSquareAt3X.jpg',
+    'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1740&q=80',
   imageAlt: 'Serene forest path',
   imagePosition: 'left',
   content: {
-    text: `Our mother’s body, according to our Buddhist custom, was to stay in place until dawn, undisturbed. My relatives took turns holding vigil beside the body upstairs. Then it was my turn, and then my brother’s, and we went back upstairs and circled my mother’s bed as the fighters circled each other before the empty couch in the basement.
+    text: `Design Principles in Motion
 
-After living with my mother for more than two decades — his whole life — my brother would soon move in with me.`,
+Creating effective scroll-based animations requires balancing technical execution with design sensibility. The key is to enhance the content without overwhelming it - animations should feel natural and purposeful.
+
+Consider pacing: readers need time to absorb information. By controlling scroll speed and animation timing, designers can create a rhythm that respects the audience's attention span.`,
     tag: 'p',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -141,21 +133,18 @@ After living with my mother for more than two decades — his whole life — my 
   },
 };
 
-
 export const scene4Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'cityscape',
   imageUrl:
-    'https://static01.nyt.com/images/2025/06/11/opinion/11vuong-mobile-02/11vuong-mobile-02-superJumbo.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Urban cityscape at dusk',
   imagePosition: 'left',
   content: {
-    text: `My brother was born on a chilly November evening in 1997, when I was 9 years old. We were born to different fathers — our mother, Rose (Hồng), was the only bridge between us. I stood beside her in the dim room at Hartford Hospital as she cradled him, hours from the womb, his eyes shut tight against the world. “What should we name him?” she asked. I looked over my shoulder, assuming her question was intended for an adult behind me, but there was no one there. My mother looked at me with a waning, exhausted smile, as if to say: Go on, I trust you.
+    text: `Building for the Web
 
-“Nicky,” I said. “Like Mickey Mouse — but with an N.”
+The modern web developer's toolkit includes powerful animation libraries like GSAP, which provide precise control over timing, easing, and sequencing. Combined with frameworks like Vue and Nuxt, developers can create sophisticated interactive experiences.
 
-“Nicky,” my mother nodded to herself, her gaze fixed on the frost-lit evening outside. “Nicky,” she said again, grinning through the dark. “That’s easy to say. I can say that. He’ll be Nicky, then.”
-
-When my stepdad returned from the bowels of the hospital, a banana and a paper plate of pasta salad in his hands, my mother told him the name of their son. He looked around the room, as if there might be alternatives written on the wall, his overalls stained with grease from his shift at Colt’s Manufacturing, then finally shrugged. “Nicky it is.”`,
+Performance remains crucial. Using hardware-accelerated CSS properties like transform and opacity ensures smooth animations even on mobile devices.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -172,19 +161,17 @@ When my stepdad returned from the bowels of the hospital, a banana and a paper p
 };
 
 export const scene5Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'workspace',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Creative workspace',
   imagePosition: 'left',
   content: {
-    text: `The subject of the first surviving photo was time. In 1827 the French physicist Joseph Nicéphore Niépce captured a shot from his upper-story window overlooking his property by inserting a specially treated pewter plate into a camera obscura and then exposing the plate for eight hours. The photo is a palimpsest of a single day’s sunlight hitting both sides of the rooftops and trees, a compound layering of time’s play on landscape akin to a hypercompressed time-lapse video.
+    text: `The Creative Process
 
-One of the oldest photos in my family is also a photo of time. Taken by an unknown photographer sometime in 1974, a year before the fall of Saigon, it is the earliest photo I have of my mother. The frame holds my grandmother Lan and her three Amerasian daughters: Hồng, my mother, and her sisters Sen and Kim. They are huddled at the doorway of a banana-leaf thatched hut, erected haphazardly at the edge of a rice paddy, their former home having been destroyed by American bombing raids during the war.
+Every great web experience begins with an idea. Whether sketching wireframes on paper or prototyping in code, the creative process involves constant iteration and refinement.
 
-Although the photo holds four faces, all I can see are the decades since the shutter clicked.
-
-Everyone is smiling, whether because of the camera or because they are genuinely happy, I’ll never know.`,
+Collaboration between designers and developers is essential. Designers envision the experience, while developers bring technical expertise about what's possible and performant.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -200,21 +187,18 @@ Everyone is smiling, whether because of the camera or because they are genuinely
   },
 };
 
-
 export const scene6Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'desert-landscape',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/family-@@-1200.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Desert landscape',
   imagePosition: 'right',
   content: {
-    text: `The cover of my first book, “Night Sky With Exit Wounds,” is a photograph of my mother, my aunt Kim and me taken in 1989. We are framed by the entry to yet another shack, this one with a tin roof, built by the United Nations for the Bataan refugee camp in the Philippines.
+    text: `Simplicity and Focus
 
-A professional photographer, also a refugee, was walking around the camp trading his portraits for three cups of rice — the daily ration for each family. My father had left on an errand and the two women decided to have our picture taken, a luxury my father would have never allowed for such an exorbitant price.
+In a world of endless distractions, minimalist design helps focus attention on what matters most. By stripping away unnecessary elements, we create space for content to breathe.
 
-What was it about these women that made them forgo nourishment in order to capture themselves, ourselves, in time, thereby orchestrating their own witnessing? What compelled them, through this act of domestic disobedience, to abandon the body’s needs in favor of its archival preservation?
-
-My T-shirt, I notice only years later, reads: I Love Daddy!`,
+White space is not empty space - it's a design element that provides visual rest and helps guide the eye through the composition.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -231,13 +215,17 @@ My T-shirt, I notice only years later, reads: I Love Daddy!`,
 };
 
 export const scene7Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'mountain-lake',
   imageUrl:
-    'https://static01.nyt.com/images/2025/06/11/opinion/11vuong-mobile-04/11vuong-mobile-04-superJumbo.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Peaceful mountain lake',
   imagePosition: 'left',
   content: {
-    text: `When I was 18 and my brother was 9, I left for New York City to attend college. Nicky asked me to take one last walk around our tenement complex before I headed to the bus station. As we walked, his hand wrapped around my finger, I pointed out the names of trees, trees I only learned to identify the year before: birch, yew, maple, oak, dogwood, cherry. After a while, I felt my finger being yanked. He had stopped, his head hung low, the way boys do when they don’t want you to see them cracking open. “I’m not good at people leaving,” he said to the ground. “I don’t know how to be good at you leaving.”`,
+    text: `Performance Matters
+
+A beautiful design means nothing if it loads slowly or stutters during interaction. Performance optimization should be baked into the development process from the start.
+
+Modern build tools can optimize assets, split code into efficient bundles, and minimize what gets sent to the browser.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -254,13 +242,17 @@ export const scene7Config: TwoColumnStickyConfig = {
 };
 
 export const scene8Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'northern-lights',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Northern lights in the sky',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `Innovation and Inspiration
+
+The web is constantly evolving, with new techniques and technologies emerging regularly. Staying current requires curiosity and a willingness to experiment.
+
+Drawing inspiration from diverse sources enriches our creative palette. The best digital experiences often incorporate principles from traditional media.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -276,15 +268,18 @@ export const scene8Config: TwoColumnStickyConfig = {
   },
 };
 
-
 export const scene9Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'autumn-forest',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
-  imagePosition: 'left',
+    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Autumn forest colors',
+  imagePosition: 'right',
   content: {
-    text: ``,
+    text: `Color and Composition
+
+Color choices profoundly impact mood and readability. Understanding color theory helps create visually harmonious interfaces that are accessible to all users.
+
+Typography is equally important. Font choices, sizing, line height, and letter spacing all contribute to readability and visual hierarchy.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -301,13 +296,17 @@ export const scene9Config: TwoColumnStickyConfig = {
 };
 
 export const scene10Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'coastal-view',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Coastal landscape view',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `Looking Forward
+
+As web technologies continue to advance, the possibilities for creative expression expand. The challenge is using these tools wisely - to enhance rather than overwhelm.
+
+The future of web design lies in crafting experiences that are both technically sophisticated and deeply human-centered.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
@@ -323,212 +322,210 @@ export const scene10Config: TwoColumnStickyConfig = {
   },
 };
 
-
+// Additional scene configs
 export const scene11Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-11',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Natural landscape',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `Demo scene showcasing the flexibility of the animation system. Content can be adjusted to any length, and sticky positioning keeps the image visible.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene12Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-12',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
-  imagePosition: 'left',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Misty mountains',
+  imagePosition: 'right',
   content: {
-    text: ``,
+    text: `Each scene can be independently configured with different animation timing, positioning, and styling for varied experiences.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.2,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene13Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-13',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Scenic vista',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `The system handles responsive behavior automatically, adapting layouts for different screen sizes.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene14Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-14',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
-  imagePosition: 'left',
+    'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Sunset scene',
+  imagePosition: 'right',
   content: {
-    text: ``,
+    text: `All images are sourced from Unsplash, providing high-quality, royalty-free photographs.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
-
 
 export const scene15Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-15',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Forest canopy',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `This framework can be adapted for storytelling, product showcases, portfolios, or interactive articles.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
-
 export const scene16Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-16',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
-  imagePosition: 'left',
+    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Mountain peaks',
+  imagePosition: 'right',
   content: {
-    text: ``,
+    text: `The configuration system allows for easy customization without diving into component code.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene17Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-17',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Nature pathway',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `Performance optimization ensures smooth scrolling across all devices.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene18Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-18',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
-  imagePosition: 'left',
+    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Foggy forest',
+  imagePosition: 'right',
   content: {
-    text: ``,
+    text: `Modular design makes it easy to add, remove, or reorder scenes.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
 
 export const scene19Config: TwoColumnStickyConfig = {
-  id: 'ocean-vuong',
+  id: 'demo-scene-19',
   imageUrl:
-    'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/bwfamily-crop-@@-900@x2.jpg',
-  imageAlt: 'Ocean Vuong',
+    'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1740&q=80',
+  imageAlt: 'Starry night sky',
   imagePosition: 'left',
   content: {
-    text: ``,
+    text: `This project demonstrates modern web development: TypeScript, Vue/Nuxt, and GSAP. All content and images are open-source and free to use.`,
     tag: 'div',
     classes: 'text-2xl leading-relaxed text-slate-800',
   },
   styling: {
-    containerHeight: '700vh',
+    containerHeight: '500vh',
     theme: 'default',
   },
   animation: {
-    duration: 2.4,
-    ease: 'power3.inOut',
-    scrub: 0.9,
+    duration: 2.0,
+    ease: 'power2.inOut',
+    scrub: 1,
     showMarkers: false,
   },
 };
