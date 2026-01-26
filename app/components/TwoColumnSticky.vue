@@ -9,17 +9,7 @@
       <!-- Radial Blur Overlay for Mobile Image -->
       <div
         ref="mobileRadialBlurOverlay"
-        class="absolute inset-0 pointer-events-none z-10"
-        style="
-          background: radial-gradient(
-            circle at 50% 0%,
-            rgba(255, 255, 255, 1) 0%,
-            rgba(255, 255, 255, 0.8) 30%,
-            rgba(255, 255, 255, 0) 70%
-          );
-          backdrop-filter: blur(0px);
-          opacity: 1;
-        "
+        class="absolute inset-0 pointer-events-none z-10 radial-overlay"
       ></div>
 
       <img
@@ -37,17 +27,7 @@
         <!-- Radial Blur Overlay for Enter/Exit Animation -->
         <div
           ref="radialBlurOverlay"
-          class="absolute inset-0 pointer-events-none z-10"
-          style="
-            background: radial-gradient(
-              circle at 50% 0%,
-              rgba(255, 255, 255, 1) 0%,
-              rgba(255, 255, 255, 0.8) 30%,
-              rgba(255, 255, 255, 0) 70%
-            );
-            backdrop-filter: blur(0px);
-            opacity: 1;
-          "
+          class="absolute inset-0 pointer-events-none z-10 radial-overlay"
         ></div>
 
         <img
@@ -71,17 +51,7 @@
         <!-- Radial Blur Overlay for Enter/Exit Animation -->
         <div
           ref="radialBlurOverlay"
-          class="absolute inset-0 pointer-events-none z-10"
-          style="
-            background: radial-gradient(
-              circle at 50% 0%,
-              rgba(255, 255, 255, 1) 0%,
-              rgba(255, 255, 255, 0.8) 30%,
-              rgba(255, 255, 255, 0) 70%
-            );
-            backdrop-filter: blur(0px);
-            opacity: 1;
-          "
+          class="absolute inset-0 pointer-events-none z-10 radial-overlay"
         ></div>
 
         <img

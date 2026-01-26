@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen font-bree">
+  <div class="min-h-screen">
     <!-- Header/Navigation (if needed) -->
     <header class="relative z-50">
       <!-- Add navigation here if needed -->
@@ -31,23 +31,6 @@
 </script>
 
 <style>
-  /* Global styles */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-      Ubuntu, Cantarell, sans-serif;
-  }
-
-  /* Ensure smooth scrolling for animations */
-  * {
-    box-sizing: border-box;
-  }
-
   /* Global GSAP optimizations */
   .gsap-element {
     will-change: transform, opacity;

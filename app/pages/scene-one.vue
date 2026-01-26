@@ -16,9 +16,7 @@
             ref="blockEls1"
             class="block-fade1 absolute inset-0 flex items-center justify-center px-4"
           >
-            <div
-              class="max-w-3xl bg-indigo-600/60 backdrop-blur-sm rounded-xl shadow-xl p-8 text-white"
-            >
+            <div class="max-w-3xl content-card bg-indigo-600/60 p-8">
               <h2
                 v-if="b.title"
                 class="text-3xl font-bold mb-4"
@@ -50,7 +48,7 @@
             ref="blockEls2"
             class="block-fade2 absolute inset-0 flex items-end justify-start p-8"
           >
-            <div class="max-w-2xl rounded-xl p-8 text-white">
+            <div class="max-w-2xl content-card p-8">
               <h2
                 v-if="b.title"
                 class="text-3xl font-bold mb-4"
@@ -85,9 +83,7 @@
             ref="blockEls3"
             class="block-fade3 absolute inset-0 flex items-center justify-center p-8"
           >
-            <div
-              class="max-w-3xl rounded-xl p-8 text-white bg-black/50 backdrop-blur-sm"
-            >
+            <div class="max-w-3xl content-card p-8">
               <h2
                 v-if="b.title"
                 class="text-4xl font-bold mb-6"
@@ -130,9 +126,7 @@
               ref="photoTextEls"
               class="mb-32 last:mb-0 opacity-0 translate-y-6 will-change-[opacity,transform]"
             >
-              <div
-                class="max-w-prose bg-neutral-900/60 backdrop-blur-sm text-white rounded-xl p-8 shadow-lg border border-white/10"
-              >
+              <div class="max-w-prose content-card p-8">
                 <p
                   class="text-lg md:text-xl leading-relaxed whitespace-pre-line"
                   v-text="pb.paragraph"
