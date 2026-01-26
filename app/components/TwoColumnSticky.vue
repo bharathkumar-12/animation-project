@@ -51,7 +51,8 @@
         ></div>
 
         <img
-          ref="imageRef" class="my-4"
+          ref="imageRef"
+          class="my-4"
           :src="config.imageUrl"
           :alt="config.imageAlt"
           :class="getImageClasses()"
@@ -84,7 +85,8 @@
         ></div>
 
         <img
-          ref="imageRef" class="my-8"
+          ref="imageRef"
+          class="my-8"
           :src="config.imageUrl"
           :alt="config.imageAlt"
           :class="getImageClasses()"
@@ -103,24 +105,17 @@
   import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
   import type { TwoColumnStickyConfig } from '../../config/two-column-sticky';
 
-  // Props
-  const props = defineProps<{
-    config: TwoColumnStickyConfig;
-  }>();
+  const props = defineProps<{ config: TwoColumnStickyConfig }>();
 
-  // Template refs
-  const containerRef = ref<HTMLElement>();
-  const imageRef = ref<HTMLImageElement>();
-  const mobileImageRef = ref<HTMLImageElement>();
-  const radialBlurOverlay = ref<HTMLElement>();
-  const mobileRadialBlurOverlay = ref<HTMLElement>();
+  // Refs
+  const containerRef = ref<HTMLElement | null>(null);
+  const imageRef = ref<HTMLImageElement | null>(null);
+  const mobileImageRef = ref<HTMLImageElement | null>(null);
+  const radialBlurOverlay = ref<HTMLElement | null>(null);
+  const mobileRadialBlurOverlay = ref<HTMLElement | null>(null);
 
-  // Animation variables
-  let scrollTriggerInstance: any = null;
-  let mobileScrollTriggerInstance: any = null;
-
-  // Theme constants
-  const THEME_CLASSES = {
+  // Theme map (same as original)
+  const THEME_CLASSES: Record<string, any> = {
     default: {
       container: 'grid grid-cols-1 md:grid-cols-2 p-6 gap-8 relative',
       imageColumn: 'hidden md:block sticky top-0 max-h-screen overflow-hidden ',
@@ -150,174 +145,149 @@
     },
   };
 
-  // Helper functions
   const getTheme = () => props.config.styling.theme || 'default';
-
   const getContainerClasses = () => {
     const theme = THEME_CLASSES[getTheme()];
-    const customClasses = props.config.styling.containerClasses || '';
-    return `${theme.container} ${customClasses}`.trim();
+    const custom = props.config.styling.containerClasses || '';
+    return `${theme.container} ${custom}`.trim();
   };
-
   const getLeftColumnClasses = () => {
     const theme = THEME_CLASSES[getTheme()];
-    const isImageColumn = props.config.imagePosition === 'left';
-    const baseClasses = isImageColumn ? theme.imageColumn : theme.contentColumn;
-    const gridClasses = isImageColumn
+    const isImage = props.config.imagePosition === 'left';
+    const base = isImage ? theme.imageColumn : theme.contentColumn;
+    const grid = isImage
       ? 'col-start-1 col-end-2 md:col-start-1 md:col-end-2'
       : 'col-span-1 md:col-start-1 md:col-end-2';
-
-    return `${baseClasses} ${gridClasses}`;
+    return `${base} ${grid}`;
   };
-
   const getRightColumnClasses = () => {
     const theme = THEME_CLASSES[getTheme()];
-    const isImageColumn = props.config.imagePosition === 'right';
-    const baseClasses = isImageColumn ? theme.imageColumn : theme.contentColumn;
-    const gridClasses = isImageColumn
+    const isImage = props.config.imagePosition === 'right';
+    const base = isImage ? theme.imageColumn : theme.contentColumn;
+    const grid = isImage
       ? 'col-start-2 col-end-3 md:col-start-2 md:col-end-3'
       : 'col-span-1 md:col-start-2 md:col-end-3';
-
-    return `${baseClasses} ${gridClasses}`;
+    return `${base} ${grid}`;
   };
-
   const getImageClasses = () => {
     const theme = THEME_CLASSES[getTheme()];
-    const customClasses = props.config.styling.imageClasses || '';
-    return `${theme.image} ${customClasses}`.trim();
+    const custom = props.config.styling.imageClasses || '';
+    return `${theme.image} ${custom}`.trim();
   };
-
-  const getContentTag = () => {
-    return props.config.content.tag || 'p';
-  };
-
+  const getContentTag = () => props.config.content.tag || 'p';
   const getContentClasses = () => {
-    const baseClasses = props.config.styling.contentClasses || '';
-    const customClasses = props.config.content.classes || '';
-    return `${baseClasses} ${customClasses}`.trim();
+    const base = props.config.styling.contentClasses || '';
+    const custom = props.config.content.classes || '';
+    return `${base} ${custom}`.trim();
   };
 
-  // Initialize GSAP animations
+  // Animation refs
+  let desktopST: any = null;
+  let mobileST: any = null;
+  let mm: any = null;
+
   const initializeAnimations = async () => {
     if (!props.config.animation) return;
-
-    const { gsap, ScrollTrigger } = await import('gsap/all');
+    const { gsap } = await import('gsap');
+    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
     gsap.registerPlugin(ScrollTrigger);
-
     await nextTick();
 
-    // Desktop animation (for images in columns)
-    if (containerRef.value && radialBlurOverlay.value && imageRef.value) {
-      const container = containerRef.value;
-      const overlay = radialBlurOverlay.value;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const anim = props.config.animation;
 
-      // Set initial state for radial blur overlay
-      gsap.set(overlay, {
-        opacity: 1,
-        backdropFilter: 'blur(20px)',
-      });
-
-      // Create ScrollTrigger animation for desktop
-      scrollTriggerInstance = ScrollTrigger.create({
-        trigger: container,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: props.config.animation.scrub,
-        markers: props.config.animation.showMarkers,
-        animation: gsap
-          .timeline()
-          .to(overlay, {
-            opacity: 0,
-            backdropFilter: 'blur(0px)',
-            duration: props.config.animation.duration,
-            ease: props.config.animation.ease,
-          })
-          .to(
-            overlay,
-            {
-              opacity: 1,
-              backdropFilter: 'blur(20px)',
-              duration: props.config.animation.duration,
-              ease: props.config.animation.ease,
-            },
-            '+=0.5',
-          ),
-      });
-    }
-
-    // Mobile animation (for mobile image)
-    if (mobileImageRef.value && mobileRadialBlurOverlay.value) {
-      const mobileImage = mobileImageRef.value;
-      const mobileOverlay = mobileRadialBlurOverlay.value;
-
-      // Set initial state for mobile image (start with 0% opacity)
-      gsap.set(mobileImage, {
-        opacity: 0,
-      });
-
-      // Set initial state for mobile radial blur overlay
-      gsap.set(mobileOverlay, {
-        opacity: 1,
-        backdropFilter: 'blur(20px)',
-      });
-
-      // Create ScrollTrigger animation for mobile image
-      mobileScrollTriggerInstance = ScrollTrigger.create({
-        trigger: mobileImage,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: props.config.animation.scrub,
-        markers: props.config.animation.showMarkers,
-        animation: gsap
-          .timeline()
-          // First half: Fade in image (0% to 100% opacity) and clear blur
-          .to(mobileImage, {
-            opacity: 1,
-            duration: props.config.animation.duration,
-            ease: props.config.animation.ease,
-          })
-          .to(
-            mobileOverlay,
-            {
-              opacity: 0,
+    mm = ScrollTrigger.matchMedia({
+      '(min-width: 768px)': () => {
+        if (!containerRef.value || !radialBlurOverlay.value || !imageRef.value)
+          return;
+        const overlay = radialBlurOverlay.value;
+        gsap.set(overlay, { opacity: 1, backdropFilter: 'blur(18px)' });
+        desktopST = ScrollTrigger.create({
+          trigger: containerRef.value,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: anim.scrub,
+          markers: anim.showMarkers,
+          fastScrollEnd: true,
+          animation: gsap
+            .timeline()
+            .to(overlay, {
+              opacity: reduced ? 0.2 : 0,
               backdropFilter: 'blur(0px)',
-              duration: props.config.animation.duration,
-              ease: props.config.animation.ease,
-            },
-            0,
-          ) // Start at the same time as image fade in
-          // Second half: Fade out image (100% to 0% opacity) and add blur back
-          .to(mobileImage, {
-            opacity: 0,
-            duration: props.config.animation.duration,
-            ease: props.config.animation.ease,
-          })
-          .to(
-            mobileOverlay,
-            {
-              opacity: 1,
-              backdropFilter: 'blur(20px)',
-              duration: props.config.animation.duration,
-              ease: props.config.animation.ease,
-            },
-            '<',
-          ), // Start at the same time as image fade out
-      });
-    }
+              duration: anim.duration,
+              ease: anim.ease,
+            })
+            .to(
+              overlay,
+              {
+                opacity: 1,
+                backdropFilter: 'blur(18px)',
+                duration: anim.duration,
+                ease: anim.ease,
+              },
+              '+=0.4',
+            ),
+        });
+      },
+      '(max-width: 767px)': () => {
+        if (!mobileImageRef.value || !mobileRadialBlurOverlay.value) return;
+        const img = mobileImageRef.value;
+        const overlay = mobileRadialBlurOverlay.value;
+        gsap.set(img, { opacity: 0.15 });
+        gsap.set(overlay, { opacity: 1, backdropFilter: 'blur(12px)' });
+        mobileST = ScrollTrigger.create({
+          trigger: img,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          markers: false,
+          fastScrollEnd: true,
+          animation: gsap
+            .timeline()
+            .to(img, {
+              opacity: reduced ? 0.85 : 1,
+              duration: anim.duration * 0.8,
+              ease: 'linear',
+            })
+            .to(
+              overlay,
+              {
+                opacity: 0,
+                backdropFilter: 'blur(0px)',
+                duration: anim.duration * 0.8,
+                ease: 'linear',
+              },
+              0,
+            )
+            .to(img, {
+              opacity: 0.15,
+              duration: anim.duration * 0.8,
+              ease: 'linear',
+            })
+            .to(
+              overlay,
+              {
+                opacity: 1,
+                backdropFilter: 'blur(12px)',
+                duration: anim.duration * 0.8,
+                ease: 'linear',
+              },
+              '<',
+            ),
+        });
+      },
+    });
   };
 
-  // Lifecycle
   onMounted(() => {
     initializeAnimations();
   });
 
-  // Cleanup on unmount
   onBeforeUnmount(() => {
-    if (scrollTriggerInstance) {
-      scrollTriggerInstance.kill();
-    }
-    if (mobileScrollTriggerInstance) {
-      mobileScrollTriggerInstance.kill();
-    }
+    desktopST && desktopST.kill();
+    mobileST && mobileST.kill();
+    mm && mm.revert && mm.revert();
   });
 </script>

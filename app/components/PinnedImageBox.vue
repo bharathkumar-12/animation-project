@@ -4,7 +4,7 @@
     :class="`relative h-[${sceneConfig.styling.containerHeight}]`"
   >
     <div
-      class="sticky top-0 h-screen overflow-hidden flex flex-col"
+      class="relative h-screen overflow-hidden flex flex-col"
       :class="sceneConfig.styling.containerClasses"
     >
       <!-- Background Image -->
@@ -21,12 +21,14 @@
       ></div>
 
       <!-- Animated Content Overlays -->
+      <!-- Static content rendering (animations removed) -->
       <div
         v-for="(content, index) in sceneConfig.contents"
         :key="`content-${index}`"
-        :ref="(el) => setContentRef(el, index)"
-        :class="`absolute ${sceneConfig.styling.contentClasses}`"
-        class="wipe-element"
+        :class="`absolute z-10 ${sceneConfig.styling.contentClasses} ${
+          index === 0 ? '' : 'opacity-0'
+        }`"
+        :ref="setContentRef"
       >
         <component
           :is="getContentTag(content)"
@@ -52,6 +54,9 @@
     pinnedBoxConfigs,
     type PinnedBoxConfig,
   } from '../../config/pinned-boxes';
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
 
   interface ContentItem {
     text: string;
@@ -70,11 +75,17 @@
     sceneId?: string;
     config?: DeepPartial<PinnedBoxConfig>;
     containerHeight?: string;
+    fadeFactor?: number; // multiplier for transitionDuration -> actual tween duration
+    segmentFactor?: number; // multiplier controlling scroll spacing per crossfade
+    initialHoldFactor?: number; // fraction of fadeDuration to wait before first transition
   }
 
   const props = withDefaults(defineProps<Props>(), {
     sceneId: 'landscape-demo',
     containerHeight: 'h-[400vh]',
+    fadeFactor: 2.2,
+    segmentFactor: 1.6,
+    initialHoldFactor: 0.3,
   });
 
   // Computed configuration that merges predefined config with props
@@ -149,23 +160,15 @@
   });
 
   // Template refs
-  const pinContainer = ref<HTMLElement>();
-  const contentRefs = ref<HTMLElement[]>([]);
-  const radialBlurOverlay = ref<HTMLElement>();
-
-  // GSAP variables
-  let scrollTriggerInstance: any = null;
-  let timeline: any = null;
-
-  // Function to set content refs
-  const setContentRef = (
-    el: Element | ComponentPublicInstance | null,
-    index: number,
-  ) => {
-    if (el && el instanceof HTMLElement) {
-      contentRefs.value[index] = el;
+  const pinContainer = ref<HTMLElement | null>(null);
+  const contentEls = ref<HTMLElement[]>([]);
+  const setContentRef = (el: Element | ComponentPublicInstance | null) => {
+    if (el instanceof HTMLElement && !contentEls.value.includes(el)) {
+      contentEls.value.push(el);
     }
   };
+
+  let ctx: gsap.Context | null = null;
 
   // Helper functions for content rendering
   const getContentTag = (content: any) => {
@@ -176,423 +179,84 @@
     return `font-semibold content-text ${content.classes || ''}`;
   };
 
-  onMounted(async () => {
-    // Try to access GSAP from the global context
-    // In Nuxt, useNuxtApp should be auto-imported
-    try {
-      // @ts-ignore - Nuxt auto-imports
-      const { $gsap } = useNuxtApp();
+  onMounted(() => {
+    // Defer until DOM painted
+    nextTick(() => {
+      ctx = gsap.context(() => {
+        if (!pinContainer.value) return;
 
-      if (!$gsap || !pinContainer.value) {
-        console.warn('GSAP not available or container not mounted');
-        return;
-      }
-
-      const gsap = $gsap;
-
-      // Import ScrollTrigger from gsap
-      const ScrollTrigger = await import('gsap/ScrollTrigger').then(
-        (module) => module.default,
-      );
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Wait for next tick to ensure all refs are set
-      await nextTick();
-
-      // Validate all elements are available
-      const allElements = contentRefs.value.filter(Boolean);
-      if (allElements.length !== sceneConfig.value.contents.length) {
-        console.warn('Not all content elements are available');
-        return;
-      }
-
-      console.log('Setting up GSAP animations for scene:', props.sceneId);
-
-      // Clear any existing GSAP properties
-      gsap.set(allElements, { clearProps: 'all' });
-
-      // Set initial states - show only first content
-      if (allElements[0]) {
-        gsap.set(allElements[0], {
-          opacity: 1,
-          scale: 1,
-          clipPath: 'inset(0% 0 0 0)',
-          filter: 'blur(0px) brightness(1)',
+        // Prepare elements: first visible, rest hidden below
+        contentEls.value.forEach((el, i) => {
+          if (i === 0) {
+            gsap.set(el, { autoAlpha: 1, y: 0 });
+          } else {
+            gsap.set(el, { autoAlpha: 0, y: 32 });
+          }
         });
-      }
 
-      // Set initial state for radial blur overlay (hidden)
-      if (radialBlurOverlay.value) {
-        gsap.set(radialBlurOverlay.value, {
-          opacity: 0,
-          scale: 0.5,
-          transformOrigin: 'top center',
-          background:
-            'radial-gradient(ellipse at top center, transparent 0%, transparent 50%, rgba(255, 255, 255, 0.9) 100%)',
+        // Base fade duration from config; apply prop multiplier for customization
+        const base = sceneConfig.value.animation.transitionDuration || 1;
+        const fadeDuration = base * (props.fadeFactor ?? 1);
+        const total = contentEls.value.length;
+
+        // Timeline controlling sequential fade-ins over scroll
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: pinContainer.value,
+            start: 'top top',
+            end: () =>
+              `+=${(sceneConfig.value.animation.readingTime || 3) * 800}`,
+            scrub: true,
+            pin: true,
+            pinSpacing: true, // set to false if you don't want extra space after section
+            markers: sceneConfig.value.animation.showMarkers || false,
+          },
         });
-      }
 
-      // Hide other content initially
-      for (let i = 1; i < allElements.length; i++) {
-        const element = allElements[i];
-        if (!element) continue;
+        // Crossfade: each next paragraph fades in while previous fades out
+        const segments = contentEls.value.length - 1;
+        // Scroll distance per transition (longer than fade to allow full crossfade before next starts)
+        const segDuration = fadeDuration * (props.segmentFactor ?? 1.6);
+        const initialHold = fadeDuration * (props.initialHoldFactor ?? 0);
 
-        const content = sceneConfig.value.contents[i];
-        if (content && content.effect === 'wipe') {
-          gsap.set(element, {
-            opacity: 1,
-            scale: 0.95,
-            clipPath: 'inset(100% 0 0 0)',
-            filter: 'blur(0px) brightness(1)',
-          });
-        } else {
-          gsap.set(element, {
-            opacity: 0,
-            scale: 0.95,
-            clipPath: 'inset(0% 0 0 0)',
-            filter: 'blur(8px) brightness(0.3)',
-          });
-        }
-      }
-
-      // Create timeline
-      timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: pinContainer.value,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: pinContainer.value.querySelector('.sticky'),
-          scrub: sceneConfig.value.animation.scrub,
-          anticipatePin: 1,
-          markers: sceneConfig.value.animation.showMarkers,
-          onRefresh: (self: any) => {
-            scrollTriggerInstance = self;
-          },
-          onUpdate: (self: any) => {
-            console.log('Scroll progress:', self.progress);
-          },
-        },
-      });
-
-      // Create animations for each content transition
-      let currentTime = sceneConfig.value.animation.readingTime;
-
-      for (let i = 0; i < allElements.length - 1; i++) {
-        const currentContent = allElements[i];
-        const nextContent = allElements[i + 1];
-        const nextContentData = sceneConfig.value.contents[i + 1];
-
-        if (!currentContent || !nextContent || !nextContentData) continue;
-
-        // Animate current content out with enhanced multi-level effect
-        const currentContentData = sceneConfig.value.contents[i];
-        if (currentContentData && currentContentData.effect === 'wipe') {
-          // Enhanced multi-level wipe-out animation
-          const wipeOutTimeline = gsap.timeline();
-
-          // Stage 1: Start reducing opacity and begin clipping from top
-          wipeOutTimeline.to(currentContent, {
-            opacity: 0.8,
-            clipPath: 'inset(25% 0 0 0)',
-            filter: 'blur(1px) brightness(0.9)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.2,
-            ease: 'power2.in',
-          });
-
-          // Stage 2: Continue reducing opacity (50% clipped)
-          wipeOutTimeline.to(currentContent, {
-            opacity: 0.6,
-            scale: 0.98,
-            clipPath: 'inset(50% 0 0 0)',
-            filter: 'blur(2px) brightness(0.8)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.3,
-            ease: 'power2.in',
-          });
-
-          // Stage 3: Further reduction (75% clipped)
-          wipeOutTimeline.to(currentContent, {
-            opacity: 0.4,
-            clipPath: 'inset(75% 0 0 0)',
-            filter: 'blur(3px) brightness(0.6)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.3,
-            ease: 'power2.in',
-          });
-
-          // Stage 4: Final fade out (completely clipped)
-          wipeOutTimeline.to(currentContent, {
-            opacity: 0,
-            scale: 0.95,
-            clipPath: 'inset(100% 0 0 0)',
-            filter: 'blur(4px) brightness(0.3)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.2,
-            ease: 'power3.in',
-          });
-
-          // Add the wipe-out timeline to the main timeline
-          timeline.add(wipeOutTimeline, currentTime);
-        } else {
-          // Standard dissolve-out animation for non-wipe effects
-          timeline.to(
-            currentContent,
+        for (let i = 1; i < contentEls.value.length; i++) {
+          const prev = contentEls.value[i - 1];
+          const curr = contentEls.value[i];
+          if (!prev || !curr) continue;
+          const at = initialHold + (i - 1) * segDuration;
+          tl.to(
+            prev as HTMLElement,
             {
-              opacity: 0,
-              scale: 0.95,
-              clipPath: 'inset(0 0 100% 0)',
-              filter: 'blur(8px) brightness(0.3)',
-              duration: sceneConfig.value.animation.transitionDuration,
-              ease: 'power3.in',
+              autoAlpha: 0,
+              y: -16,
+              duration: fadeDuration,
+              ease: 'power2.inOut',
             },
-            currentTime,
+            at,
           );
-        }
-
-        // Animate next content in based on its effect
-        if (nextContentData.effect === 'wipe') {
-          // Enhanced multi-level wipe animation
-          const wipeTimeline = gsap.timeline();
-
-          // Stage 1: Start with element hidden and low opacity
-          gsap.set(nextContent, {
-            opacity: 0.2,
-            scale: 0.9,
-            clipPath: 'inset(0 0 100% 0)', // Start from bottom
-            filter: 'blur(4px) brightness(0.6)',
-          });
-
-          // Stage 2: Gradually reveal with increasing opacity (25% reveal)
-          wipeTimeline.to(nextContent, {
-            opacity: 0.4,
-            clipPath: 'inset(0 0 75% 0)',
-            filter: 'blur(3px) brightness(0.7)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.3,
-            ease: 'power2.out',
-          });
-
-          // Stage 3: Continue reveal with more opacity (50% reveal)
-          wipeTimeline.to(nextContent, {
-            opacity: 0.6,
-            scale: 0.95,
-            clipPath: 'inset(0 0 50% 0)',
-            filter: 'blur(2px) brightness(0.8)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.3,
-            ease: 'power2.out',
-          });
-
-          // Stage 4: Near full reveal (75% reveal)
-          wipeTimeline.to(nextContent, {
-            opacity: 0.8,
-            clipPath: 'inset(0 0 25% 0)',
-            filter: 'blur(1px) brightness(0.9)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.2,
-            ease: 'power2.out',
-          });
-
-          // Stage 5: Full reveal with complete opacity
-          wipeTimeline.to(nextContent, {
-            opacity: 1,
-            scale: 1,
-            clipPath: 'inset(0 0 0% 0)',
-            filter: 'blur(0px) brightness(1)',
-            duration: sceneConfig.value.animation.transitionDuration * 0.2,
-            ease: 'power3.out',
-          });
-
-          // Add the wipe timeline to the main timeline
-          timeline.add(wipeTimeline, currentTime + 0.5);
-        } else {
-          timeline.fromTo(
-            nextContent,
+          tl.to(
+            curr as HTMLElement,
             {
-              opacity: 0,
-              scale: 0.95,
-              clipPath: 'inset(0% 0 0 0)',
-              filter: 'blur(8px) brightness(0.3)',
+              autoAlpha: 1,
+              y: 0,
+              duration: fadeDuration,
+              ease: 'power2.inOut',
             },
-            {
-              opacity: 1,
-              scale: 1,
-              clipPath: 'inset(0% 0 0 0)',
-              filter: 'blur(0px) brightness(1)',
-              duration: sceneConfig.value.animation.transitionDuration,
-              ease: 'power3.out',
-            },
-            currentTime + 0.5,
-          );
+            at,
+          ); // simultaneous for smooth crossfade
         }
-
-        currentTime += sceneConfig.value.animation.readingTime;
-      }
-
-      // Add final reading time for last content
-      timeline.to(
-        {},
-        { duration: sceneConfig.value.animation.readingTime },
-        currentTime,
-      );
-
-      // Add radial blur ending effect
-      const endTime = currentTime + sceneConfig.value.animation.readingTime;
-
-      if (radialBlurOverlay.value) {
-        // Create a beautiful radial blur transition from top center
-        timeline.to(
-          radialBlurOverlay.value,
-          {
-            opacity: 1,
-            scale: 2.5,
-            transformOrigin: 'top center',
-            background:
-              'radial-gradient(ellipse at top center, transparent 0%, transparent 20%, rgba(255, 255, 255, 0.4) 40%, rgba(255, 255, 255, 0.8) 70%, rgba(255, 255, 255, 1) 100%)',
-            backdropFilter: 'blur(4px)',
-            duration: 1.5,
-            ease: 'power2.inOut',
-          },
-          endTime,
-        );
-
-        // Final white blur crescendo from top center
-        timeline.to(
-          radialBlurOverlay.value,
-          {
-            opacity: 1,
-            scale: 4,
-            transformOrigin: 'top center',
-            background:
-              'radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 1) 60%)',
-            backdropFilter: 'blur(12px)',
-            duration: 1,
-            ease: 'power3.out',
-          },
-          endTime + 1.2,
-        );
-      }
-
-      gsap.registerPlugin(ScrollTrigger);
-      ScrollTrigger.refresh();
-    } catch (error) {
-      console.error('Error setting up GSAP animations:', error);
-    }
+      }, pinContainer);
+    });
   });
 
   onUnmounted(() => {
-    console.log('Cleaning up GSAP animations for scene:', props.sceneId);
-
-    // Cleanup
-    if (scrollTriggerInstance) {
-      scrollTriggerInstance.kill();
-      scrollTriggerInstance = null;
-    }
-
-    if (timeline) {
-      timeline.kill();
-      timeline = null;
-    }
-
-    // Note: GSAP cleanup is handled by the ScrollTrigger.kill() above
+    if (ctx) ctx.revert();
   });
 </script>
 
 <style scoped>
-  /* Enhanced GPU acceleration for animations */
-  .absolute {
-    will-change: transform, opacity, clip-path, filter;
-    backface-visibility: hidden;
-    perspective: 1000px;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
-    -webkit-perspective: 1000px;
-  }
-
-  /* Ensure smooth clip-path animations */
-  .absolute {
-    -webkit-clip-path: inset(0 0 0 0);
-    clip-path: inset(0 0 0 0);
-  }
-
-  /* Enhanced wipe element styling for multi-level effects */
-  .wipe-element {
-    /* Enable hardware acceleration */
-    transform: translate3d(0, 0, 0);
-
-    /* Smooth transitions for all properties */
-    transition-property: opacity, filter, clip-path, transform;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Optimize for clip-path animations */
-    -webkit-clip-path: inset(0 0 0 0);
-    clip-path: inset(0 0 0 0);
-
-    /* Layer composition optimization */
-    isolation: isolate;
-    contain: layout style paint;
-  }
-
-  /* Text content styling for better visual hierarchy during wipe */
+  /* Additional subtle enhancement if JS disabled */
   .content-text {
-    /* Text rendering optimization */
-    text-rendering: optimizeSpeed;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-
-    /* Prevent text selection during animations */
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-
-    /* Optimize text layout during transitions */
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-
-  /* Progressive enhancement for reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .wipe-element {
-      transition-duration: 0.3s;
-    }
-  }
-
-  /* Radial blur overlay for ending effect */
-  .radial-blur-overlay {
-    /* GPU acceleration and positioning */
-    transform: translate3d(0, 0, 0);
-    transform-origin: top center;
-    will-change: transform, opacity, background;
-    backface-visibility: hidden;
-
-    /* Initial state - hidden */
-    opacity: 0;
-    scale: 0.5;
-
-    /* Smooth transitions */
-    transition-property: opacity, transform, background;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Blend mode for beautiful overlay effect */
-    mix-blend-mode: normal;
-
-    /* Ensure it's above content but below any UI elements */
-    z-index: 10;
-
-    /* Smooth gradient background starting from top center */
-    background: radial-gradient(
-      ellipse at top center,
-      transparent 0%,
-      transparent 50%,
-      rgba(255, 255, 255, 0.9) 100%
-    );
-
-    /* Backdrop filter for additional blur effect */
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
-
-    /* Optimize rendering */
-    contain: layout style paint;
-  }
-
-  /* Animation states for radial blur */
-  .radial-blur-overlay.active {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    transition: opacity 1s ease, transform 1s ease;
   }
 </style>

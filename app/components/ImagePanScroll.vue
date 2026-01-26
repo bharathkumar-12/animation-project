@@ -1,77 +1,47 @@
 <template>
-  <div ref="panContainer" class="relative" :style="{ height: containerHeight }">
+  <!-- Static pan container (all scroll-driven pan animations removed) -->
+  <div class="relative" :style="{ height: containerHeight }">
     <div
       class="h-screen sticky top-0 overflow-hidden"
       :class="containerClasses"
     >
-      <img
-        ref="panImage"
-        :src="imageUrl"
-        :alt="imageAlt"
-        class="h-full object-cover"
-        :style="{ width: imageWidth + '%', minWidth: imageWidth + '%' }"
-      />
+      <img :src="imageUrl" :alt="imageAlt" class="h-full w-full object-cover" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted } from 'vue';
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  // All animation code removed – component kept minimal & static
+  import {} from 'vue';
 
   interface ImagePanScrollProps {
     imageUrl: string;
     imageAlt?: string;
     containerHeight?: string;
     containerClasses?: string;
-    imageWidth?: number;
-    panAmount?: number;
-    scrollTriggerStart?: string;
-    scrollTriggerEnd?: string;
-    showMarkers?: boolean;
-    scrubValue?: boolean | number;
+    /* Retained for API compatibility (now unused) */
+    imageWidth?: number; // deprecated – image now fills container
+    panAmount?: number; // deprecated – no pan applied
+    scrollTriggerStart?: string; // deprecated
+    scrollTriggerEnd?: string; // deprecated
+    showMarkers?: boolean; // deprecated
+    scrubValue?: boolean | number; // deprecated
   }
 
   const props = withDefaults(defineProps<ImagePanScrollProps>(), {
     imageAlt: 'Pan scroll image',
     containerHeight: '300vh',
     containerClasses: 'bg-emerald-200',
-    imageWidth: 300,
-    panAmount: -66.67,
+    imageWidth: 100,
+    panAmount: 0,
     scrollTriggerStart: 'top top',
     scrollTriggerEnd: 'bottom bottom',
     showMarkers: false,
-    scrubValue: true,
+    scrubValue: false,
   });
-
-  // Register GSAP plugins
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Template refs for pan effect
-  const panContainer = ref<HTMLElement>();
-  const panImage = ref<HTMLImageElement>();
-
-  // Initialize pan animation on mount
-  onMounted(() => {
-    if (panContainer.value && panImage.value) {
-      gsap.fromTo(
-        panImage.value,
-        {
-          x: '0%',
-        },
-        {
-          x: `${props.panAmount}%`,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: panContainer.value,
-            start: props.scrollTriggerStart,
-            end: props.scrollTriggerEnd,
-            scrub: props.scrubValue,
-            markers: props.showMarkers,
-          },
-        },
-      );
-    }
-  });
+  // No animation logic retained – future animation hooks can be re-added here
 </script>
+
+<style scoped>
+  /* Removed animation styles intentionally – placeholder for future effects */
+</style>

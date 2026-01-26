@@ -1,102 +1,12 @@
 <template>
   <div>
-    <!-- Scene 1: Mountain Landscape -->
-    <PinnedImageBox :config="heroConfig" />
-
-    <TwoColumnSticky :config="scene2Config" />
-
-    <TwoColumnSticky :config="scene3Config" />
-
-
-
-     <RadialBlurImage
-      v-if="$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/nighthouse-@@-900@x2.jpg'"
-      :image-alt="'Mountain landscape with radial blur effect'"
-      :container-height="'400vh'"
-      :blur-amount="6"
-    />
-
-    <!-- Image Pan Scroll Section -->
-    <ImagePanScroll
-      v-if="!$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/_images/nighthouse-@@-900@x2.jpg'"
-      :image-alt="'Mountain landscape with pan effect'"
-      :container-height="'300vh'"
-      :container-classes="'bg-emerald-200'"
-      :image-width="300"
-      :pan-amount="-66.67"
-      :show-markers="false"
-    />
-
-    <TwoColumnSticky :config="scene4Config" />
-
-    <!-- https://static01.nyt.com/images/2025/06/11/opinion/11vuong-mobile-03/11vuong-mobile-03-superJumbo.jpg -->
-<RadialBlurImage
-      v-if="$device.isDesktop"
-      :image-url="'https://static01.nyt.com/images/2025/06/11/opinion/11vuong-mobile-03/11vuong-mobile-03-superJumbo.jpg'"
-      :image-alt="'Mountain landscape with radial blur effect'"
-      :container-height="'400vh'"
-      :blur-amount="6"
-    />
-
-    <!-- Image Pan Scroll Section -->
-    <ImagePanScroll
-      v-if="!$device.isDesktop"
-      :image-url="'https://static01.nyt.com/images/2025/06/11/opinion/11vuong-mobile-03/11vuong-mobile-03-superJumbo.jpg'"
-      :image-alt="'Mountain landscape with pan effect'"
-      :container-height="'300vh'"
-      :container-classes="'bg-emerald-200'"
-      :image-width="300"
-      :pan-amount="-66.67"
-      :show-markers="false"
-    />
-
-    <TwoColumnSticky :config="scene5Config" />
-
-    <TwoColumnSticky :config="scene6Config" />
-
-    <RadialBlurImage
-      v-if="$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/tree.jpg'"
-      :image-alt="'Mountain landscape with radial blur effect'"
-      :container-height="'400vh'"
-      :blur-amount="6"
-    />
-
-    <!-- Image Pan Scroll Section -->
-    <ImagePanScroll
-      v-if="!$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/tree.jpg'"
-      :image-alt="'Mountain landscape with pan effect'"
-      :container-height="'300vh'"
-      :container-classes="'bg-emerald-200'"
-      :image-width="300"
-      :pan-amount="-66.67"
-      :show-markers="false"
-    />
-
-    <!-- Scene 7: Family Bonding -->
-    <TwoColumnSticky :config="scene7Config" />
-
-    <RadialBlurImage
-      v-if="$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/brotherroom.jpg'"
-      :image-alt="'Mountain landscape with radial blur effect'"
-      :container-height="'400vh'"
-      :blur-amount="6"
-    />
-
-    <!-- Image Pan Scroll Section -->
-    <ImagePanScroll
-      v-if="!$device.isDesktop"
-      :image-url="'https://static01.nytimes.com/newsgraphics/2025-02-13-ocean-vuong/3a92765b-7764-425c-a91c-e9f430c550c0/_assets/brotherroom.jpg'"
-      :image-alt="'Mountain landscape with pan effect'"
-      :container-height="'300vh'"
-      :container-classes="'bg-emerald-200'"
-      :image-width="300"
-      :pan-amount="-66.67"
-      :show-markers="false"
+    <!-- Stacked crossfading scenes -->
+    <StackedScenes
+      :scenes="stackedScenes"
+      :fade-duration="2.5"
+      :segment-scroll="1000"
+      :initial-hold="300"
+      :container-extra="600"
     />
 
     <!-- <TwoColumnSticky :config="scene8Config" /> -->
@@ -152,7 +62,9 @@
 
     <!-- Content after animation completes -->
     <div class="h-screen bg-blue-400 flex items-center justify-center">
-      <h2 class="text-3xl text-white p-4">All animation sequences completed!</h2>
+      <h2 class="text-3xl text-white p-4">
+        All animation sequences completed!
+      </h2>
     </div>
   </div>
 </template>
@@ -163,22 +75,6 @@
     rightImageConfig,
     scene2Config,
     scene3Config,
-    scene4Config,
-    scene5Config,
-    scene6Config,
-    scene7Config,
-    scene8Config,
-    scene9Config,
-    scene10Config,
-    scene11Config,
-    scene12Config,
-    scene13Config,
-    scene14Config,
-    scene15Config,
-    scene16Config,
-    scene17Config,
-    scene18Config,
-    scene19Config,
   } from '../../config/two-column-sticky';
 
   // Scene 1: Mountain Landscape Configuration
@@ -202,7 +98,7 @@
       },
     ],
     styling: {
-      containerHeight: '450vh',
+      containerHeight: '650vh',
       containerClasses: '',
       contentClasses:
         'text-4xl md:text-6xl left-0 lg:w-1/2 bottom-[100px] p-6 text-white rounded-lg',
@@ -304,4 +200,11 @@
   // Two Column Sticky Configuration
   const twoColumnConfig = loremDemoConfig;
   const rightImageDemoConfig = rightImageConfig;
+
+  // Scenes to stack (simplified example using existing configs/components)
+  const stackedScenes = [
+    { component: 'PinnedImageBox', props: { config: heroConfig } },
+    { component: 'TwoColumnSticky', props: { config: scene2Config } },
+    { component: 'TwoColumnSticky', props: { config: scene3Config } },
+  ];
 </script>

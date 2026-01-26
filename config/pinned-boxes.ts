@@ -49,7 +49,7 @@ export const pinnedBoxConfigs: Record<string, PinnedBoxConfig> = {
       containerHeight: '400vh',
       containerClasses: 'bg-red-400',
       contentClasses:
-        'text-lg md:text-3xl left-0 lg:w-1/2 bottom-[100px] p-4 bg-blue-400',
+        'text-lg md:text-3xl left-0 lg:w-1/2 bottom-[100px] p-4 text-white bg-neutral-900/40 backdrop-blur-sm rounded-md',
     },
     animation: {
       duration: 2.5,
