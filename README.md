@@ -71,3 +71,9 @@ Open http://localhost:3000 in your browser.
 - Add a reduced-motion toggle and accessibility pass for motion sensitivity
 - Expand scroll-driven storytelling sequences
 - Add more scene variants and reusable motion primitives
+
+---
+
+## Maintenance
+
+Last maintenance update: <!--LAST_UPDATED-->2026-05-19<!--/LAST_UPDATED-->
