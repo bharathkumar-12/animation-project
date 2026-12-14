@@ -1,119 +1,78 @@
+<script setup lang="ts">
+import { sequences } from '~~/config/stories';
+
+useSeoMeta({
+  title: 'Scroll-driven storytelling with GSAP',
+  description:
+    'Three scroll-driven sequences built with Nuxt 4, GSAP ScrollTrigger and Tailwind CSS 4: config-driven, reduced-motion aware, no photos required.',
+});
+
+const principles = [
+  {
+    title: 'Stories are data',
+    text: 'Every block of copy, every image and every alignment lives in config/stories.ts. Components only know how to animate; a new sequence is a data change.',
+  },
+  {
+    title: 'Motion is optional',
+    text: 'Pinning and scrubbing are layered on top of a normal document. With reduced motion on (or no JavaScript) every scene is plain, readable content.',
+  },
+  {
+    title: 'You can tune it',
+    text: 'The Motion control at the bottom of the screen changes scroll length, switches ScrollTrigger markers on and overrides the system setting. It rebuilds the scenes live.',
+  },
+];
+</script>
+
 <template>
-  <div class="min-h-screen bg-slate-950 text-white">
-    <div class="mx-auto max-w-6xl px-6 py-20">
-      <div class="grid gap-12 lg:grid-cols-[1.2fr,0.8fr] items-center">
-        <div>
-          <p class="text-xs uppercase tracking-[0.3em] text-slate-400">
-            Motion Sequence Showcase
-          </p>
-          <h1
-            class="mt-4 text-4xl md:text-6xl font-semibold leading-tight font-display"
+  <div>
+    <section data-section data-title="Overview" aria-labelledby="home-title">
+      <div class="mx-auto max-w-6xl px-6 pb-20 pt-10 md:pb-28 md:pt-20">
+        <p class="eyebrow">Nuxt 4 · GSAP ScrollTrigger · Tailwind CSS 4</p>
+        <h1 id="home-title" class="mt-5 max-w-4xl font-display text-5xl leading-[1.05] text-white md:text-7xl">
+          Scroll-driven stories that still work when motion is off.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+          Three sequences, each one a different way of tying a story to scroll position. Everything you see is
+          generated or written for this project, and every scene falls back to a plain page.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <NuxtLink to="/scene-one" class="btn btn-primary no-underline">Start with Field notes <span aria-hidden="true">→</span></NuxtLink>
+          <a href="#sequences" class="btn btn-ghost no-underline">See all sequences</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sequences" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-20" data-section data-title="Sequences" aria-labelledby="seq-title">
+      <h2 id="seq-title" class="font-display text-3xl text-white md:text-4xl">Sequences</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        <li v-for="s in sequences" :key="s.path">
+          <NuxtLink
+            :to="s.path"
+            class="card group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white/[0.03] no-underline transition-colors hover:border-accent/60"
           >
-            Cinematic UI animation with clear pacing and flow
-          </h1>
-          <p class="mt-6 text-lg text-slate-300 max-w-xl">
-            A portfolio-grade animation experience built with Nuxt and GSAP,
-            focused on smooth transitions, readable content, and responsive
-            motion.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <NuxtLink
-              to="/scene-one"
-              class="rounded-lg bg-indigo-500 px-6 py-3 font-semibold text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
-            >
-              Start Scene One
-            </NuxtLink>
-            <NuxtLink
-              to="/prototype"
-              class="rounded-lg border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-            >
-              View Prototype
-            </NuxtLink>
-          </div>
-        </div>
+            <img :src="s.art.src" alt="" width="1600" height="900" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <span class="flex flex-1 flex-col p-5">
+              <span class="eyebrow">Sequence {{ s.number }}</span>
+              <span class="mt-2 font-display text-2xl text-white">{{ s.title }}</span>
+              <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-300">{{ s.summary }}</span>
+              <span class="mt-4 flex flex-wrap gap-1.5">
+                <span v-for="t in s.techniques" :key="t" class="chip">{{ t }}</span>
+              </span>
+            </span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
 
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
-          <h2 class="text-lg font-semibold">How to explore</h2>
-          <ul class="mt-4 space-y-3 text-slate-300">
-            <li>• Scroll to progress through sequences</li>
-            <li>• Each scene has entry, hold, and exit phases</li>
-            <li>• Motion is tuned for smooth pacing and clarity</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-16 grid gap-6 md:grid-cols-3">
-        <NuxtLink
-          to="/scene-one"
-          class="group rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/30 hover:bg-white/10"
-        >
-          <h3 class="text-lg font-semibold">Scene One</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Multi-step narrative blocks with crossfades and pinned imagery.
-          </p>
-          <span class="mt-4 inline-flex items-center text-sm text-indigo-300">
-            Open scene →
-          </span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/prototype"
-          class="group rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/30 hover:bg-white/10"
-        >
-          <h3 class="text-lg font-semibold">Prototype Stack</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Stacked sequences with smooth crossfade timing.
-          </p>
-          <span class="mt-4 inline-flex items-center text-sm text-indigo-300">
-            Open prototype →
-          </span>
-        </NuxtLink>
-
-        <NuxtLink
-          to="/advanced"
-          class="group rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/30 hover:bg-white/10"
-        >
-          <h3 class="text-lg font-semibold">Advanced Transition</h3>
-          <p class="mt-2 text-sm text-slate-300">
-            Focused blur + opacity crossover with scroll control.
-          </p>
-          <span class="mt-4 inline-flex items-center text-sm text-indigo-300">
-            Open advanced →
-          </span>
-        </NuxtLink>
-      </div>
-
-      <div class="mt-16 rounded-2xl border border-white/10 bg-white/5 p-8">
-        <h2 class="text-xl font-semibold">Motion principles</h2>
-        <div class="mt-4 grid gap-4 md:grid-cols-3 text-sm text-slate-300">
-          <div>
-            <p class="font-semibold text-white">Clarity</p>
-            <p>Each motion sequence reinforces structure and reading flow.</p>
-          </div>
-          <div>
-            <p class="font-semibold text-white">Consistency</p>
-            <p>Shared easing and pacing create a cohesive visual language.</p>
-          </div>
-          <div>
-            <p class="font-semibold text-white">Performance</p>
-            <p>Transforms and opacity prioritize smooth frame rates.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="mx-auto max-w-6xl px-6 pb-16" data-section data-title="How it works" aria-labelledby="how-title">
+      <h2 id="how-title" class="font-display text-3xl text-white md:text-4xl">How it works</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-3">
+        <li v-for="(p, i) in principles" :key="p.title" class="rounded-2xl border border-line p-6">
+          <span class="eyebrow">{{ String(i + 1).padStart(2, '0') }}</span>
+          <h3 class="mt-3 font-display text-xl text-white">{{ p.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">{{ p.text }}</p>
+        </li>
+      </ol>
+    </section>
   </div>
 </template>
-
-<script setup>
-  // Page meta
-  useHead({
-    title: 'Motion Sequence Showcase',
-    meta: [
-      {
-        name: 'description',
-        content:
-          'A portfolio-grade animation sequence project showcasing smooth transitions and scroll-driven motion in Nuxt and GSAP.',
-      },
-    ],
-  });
-</script>

@@ -1,28 +1,11 @@
 import { gsap } from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// GSAP is registered once here. Components reach it through useScrollMotion(), which also takes care of
+// the motion setting, cleanup and rebuilds.
 export default defineNuxtPlugin(() => {
-  let prefersReducedMotion = false;
-  const noopMatchMedia = (_: Record<string, () => any>) => {};
-  let matchMediaFn: (queries: Record<string, () => any>) => any =
-    noopMatchMedia;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-  if (process.client) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
-    prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    matchMediaFn = (queries) => ScrollTrigger.matchMedia(queries);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-  }
-
-  return {
-    provide: {
-      gsap,
-      ScrollTrigger,
-      matchMedia: matchMediaFn,
-      prefersReducedMotion,
-    },
-  };
+  return { provide: { gsap, ScrollTrigger } };
 });

@@ -20,10 +20,11 @@
 
 - **Use GSAP ScrollTrigger or Scrollama** for all scroll interactions
 - **Never use** raw `window.addEventListener` for scroll events
+- Build scroll animations through the `useScrollMotion` composable so they respect the visitor's motion settings and are reverted on unmount
 
 ### Story Configuration
 
-- Story definitions **must come from YAML/JSON config files**
+- Story definitions **must come from config files** (`config/stories.ts`; YAML/JSON would work equally well)
 - **Never hardcode** story content inside Vue components
 
 ## Code Quality & Architecture
